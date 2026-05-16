@@ -1,0 +1,1160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Bacchio — Authentic Roman & Northern Italian Dining, Makati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #F7F3ED;
+    --warm-white: #FDFAF6;
+    --parchment: #EDE5D8;
+    --terracotta: #B85C38;
+    --terracotta-dark: #8A3E22;
+    --terracotta-light: #D4795A;
+    --forest: #2C3B2E;
+    --forest-mid: #3E5440;
+    --gold: #C9A84C;
+    --gold-light: #E2C47A;
+    --ink: #1A1612;
+    --muted: #6B5F52;
+    --border: rgba(90,65,40,0.15);
+    --serif: 'Cormorant Garamond', Georgia, serif;
+    --sans: 'Jost', sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--warm-white);
+    color: var(--ink);
+    overflow-x: hidden;
+    font-weight: 300;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(253,250,246,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    transition: padding 0.3s;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--forest);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--terracotta); }
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--terracotta); }
+  .nav-cta {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    background: var(--forest);
+    color: var(--cream) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 0;
+    transition: background 0.2s !important;
+  }
+  .nav-cta:hover { background: var(--terracotta) !important; color: #fff !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding-top: 5rem;
+    overflow: hidden;
+  }
+  .hero-left {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 5rem 4rem 5rem 5rem;
+    background: var(--cream);
+    position: relative;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute; right: 0; top: 10%; bottom: 10%;
+    width: 1px; background: var(--border);
+  }
+  .hero-eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: var(--serif);
+    font-size: clamp(3.5rem, 6vw, 5.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    color: var(--forest);
+    margin-bottom: 0.3rem;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--terracotta);
+    display: block;
+    font-size: 1.1em;
+  }
+  .hero-subtitle {
+    font-family: var(--serif);
+    font-size: 1.15rem;
+    color: var(--muted);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 2.5rem;
+    line-height: 1.6;
+  }
+  .hero-divider {
+    width: 3rem; height: 1px;
+    background: var(--gold);
+    margin-bottom: 2rem;
+  }
+  .hero-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 36ch;
+    margin-bottom: 3rem;
+  }
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+  }
+  .btn-primary {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    background: var(--terracotta);
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--terracotta-dark); transform: translateY(-1px); }
+  .btn-outline {
+    display: inline-block;
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    border: 1px solid var(--forest);
+    color: var(--forest);
+    text-decoration: none;
+    transition: background 0.2s, color 0.2s;
+  }
+  .btn-outline:hover { background: var(--forest); color: #fff; }
+
+  .hero-right {
+    position: relative;
+    background: var(--forest);
+    overflow: hidden;
+  }
+  .hero-mosaic {
+    position: absolute; inset: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 3px;
+    opacity: 0.85;
+  }
+  .hero-mosaic .tile {
+    background: var(--terracotta-light);
+    overflow: hidden;
+  }
+  .hero-mosaic .tile-tall {
+    grid-row: span 2;
+  }
+  .hero-mosaic .tile img,
+  .hero-mosaic .tile-tall img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    filter: saturate(0.9) contrast(1.05);
+    transition: transform 0.6s ease;
+  }
+  .hero-mosaic .tile:hover img { transform: scale(1.04); }
+  .hero-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(44,59,46,0.4) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-badge {
+    position: absolute;
+    bottom: 2.5rem; left: 2.5rem;
+    background: var(--cream);
+    padding: 1rem 1.5rem;
+    z-index: 2;
+    border-left: 3px solid var(--gold);
+  }
+  .hero-badge p {
+    font-family: var(--serif);
+    font-size: 0.85rem;
+    color: var(--forest);
+    font-style: italic;
+  }
+  .hero-badge strong {
+    font-family: var(--sans);
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-top: 0.25rem;
+  }
+
+  /* ── MARQUEE STRIP ── */
+  .strip {
+    background: var(--forest);
+    padding: 0.9rem 0;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .strip-inner {
+    display: inline-block;
+    animation: marquee 28s linear infinite;
+  }
+  .strip-inner span {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin: 0 2rem;
+  }
+  .strip-inner .dot {
+    color: var(--terracotta-light);
+    margin: 0 0.5rem;
+  }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ── SECTION WRAPPER ── */
+  section { padding: 6rem 5rem; }
+  .section-eyebrow {
+    font-size: 0.68rem;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    font-weight: 300;
+    color: var(--forest);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  .section-title em { font-style: italic; color: var(--terracotta); }
+  .section-lead {
+    font-size: 0.95rem;
+    color: var(--muted);
+    line-height: 1.9;
+    max-width: 55ch;
+  }
+
+  /* ── STORY ── */
+  .story {
+    background: var(--parchment);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+  .story-image {
+    position: relative;
+    aspect-ratio: 4/5;
+    overflow: hidden;
+  }
+  .story-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(0.85);
+  }
+  .story-image::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: rgba(44,59,46,0.08);
+    z-index: 1;
+  }
+  .story-frame {
+    position: absolute;
+    top: 1.5rem; left: 1.5rem; right: -1.5rem; bottom: -1.5rem;
+    border: 1px solid var(--gold);
+    z-index: -1;
+  }
+  .story-content { padding-right: 2rem; }
+  .story-quote {
+    font-family: var(--serif);
+    font-size: 1.5rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--forest);
+    line-height: 1.5;
+    border-left: 2px solid var(--gold);
+    padding-left: 1.5rem;
+    margin: 2rem 0;
+  }
+  .story-body {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 2;
+    margin-bottom: 1.2rem;
+  }
+
+  /* ── MENU HIGHLIGHTS ── */
+  .menu-section { background: var(--warm-white); }
+  .menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+  }
+  .menu-tabs {
+    display: flex; gap: 0; margin-top: 2rem;
+  }
+  .tab-btn {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.6rem 1.5rem;
+    border: 1px solid var(--border);
+    background: none;
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--sans);
+    font-weight: 300;
+    margin-right: -1px;
+  }
+  .tab-btn.active {
+    background: var(--terracotta);
+    color: #fff;
+    border-color: var(--terracotta);
+    z-index: 1;
+  }
+  .tab-btn:hover:not(.active) { background: var(--cream); color: var(--forest); }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5px;
+    background: var(--border);
+  }
+  .menu-card {
+    background: var(--warm-white);
+    padding: 2.5rem 2rem;
+    position: relative;
+    transition: background 0.2s;
+    cursor: default;
+  }
+  .menu-card:hover { background: var(--cream); }
+  .menu-card-num {
+    font-family: var(--serif);
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--parchment);
+    position: absolute;
+    top: 1rem; right: 1.5rem;
+    line-height: 1;
+  }
+  .menu-card-tag {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 0.8rem;
+  }
+  .menu-card-title {
+    font-family: var(--serif);
+    font-size: 1.45rem;
+    font-weight: 400;
+    color: var(--forest);
+    margin-bottom: 0.8rem;
+    line-height: 1.2;
+  }
+  .menu-card-desc {
+    font-size: 0.83rem;
+    color: var(--muted);
+    line-height: 1.8;
+  }
+  .menu-card-accent {
+    width: 2rem; height: 1px;
+    background: var(--gold);
+    margin-top: 1.5rem;
+  }
+
+  /* ── EXPERIENCE ── */
+  .experience {
+    background: var(--forest);
+    color: var(--cream);
+    display: grid;
+    grid-template-columns: 5fr 4fr;
+    gap: 0;
+    padding: 0;
+    overflow: hidden;
+  }
+  .exp-content {
+    padding: 7rem 5rem;
+  }
+  .exp-content .section-eyebrow { color: var(--gold-light); }
+  .exp-content .section-title { color: var(--cream); }
+  .exp-content .section-title em { color: var(--gold-light); }
+  .exp-content .section-lead { color: rgba(247,243,237,0.7); }
+
+  .exp-pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .pillar {
+    border-top: 1px solid rgba(201,168,76,0.3);
+    padding-top: 1.5rem;
+  }
+  .pillar-icon {
+    font-size: 1.3rem;
+    margin-bottom: 0.7rem;
+  }
+  .pillar-title {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--gold-light);
+    margin-bottom: 0.5rem;
+  }
+  .pillar-desc {
+    font-size: 0.82rem;
+    color: rgba(247,243,237,0.6);
+    line-height: 1.8;
+  }
+
+  .exp-image {
+    position: relative;
+    overflow: hidden;
+    min-height: 500px;
+  }
+  .exp-image img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    filter: saturate(0.7) brightness(0.7);
+  }
+  .exp-image-text {
+    position: absolute;
+    bottom: 3rem; left: 2.5rem; right: 2.5rem;
+  }
+  .exp-image-text p {
+    font-family: var(--serif);
+    font-size: 1.8rem;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--cream);
+    line-height: 1.3;
+  }
+
+  /* ── INFO SECTION ── */
+  .info-section {
+    background: var(--cream);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    padding: 0;
+  }
+  .info-block {
+    padding: 4rem 3rem;
+    border-right: 1px solid var(--border);
+  }
+  .info-block:last-child { border-right: none; }
+  .info-block-title {
+    font-size: 0.68rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 2rem;
+  }
+  .hours-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.85rem;
+  }
+  .hours-row:last-child { border-bottom: none; }
+  .hours-day { color: var(--muted); }
+  .hours-time { color: var(--forest); font-weight: 400; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+  .contact-icon {
+    width: 2rem; height: 2rem;
+    background: var(--terracotta);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+  }
+  .contact-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+  .contact-value {
+    font-size: 0.88rem;
+    color: var(--forest);
+    line-height: 1.5;
+  }
+  .contact-value a {
+    color: var(--terracotta);
+    text-decoration: none;
+  }
+  .contact-value a:hover { text-decoration: underline; }
+
+  .social-links {
+    display: flex; flex-direction: column; gap: 0.8rem;
+    margin-top: 1rem;
+  }
+  .social-link {
+    display: flex; align-items: center; gap: 1rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: color 0.2s;
+  }
+  .social-link:last-child { border-bottom: none; }
+  .social-link:hover { color: var(--terracotta); }
+  .social-link-icon {
+    width: 1.8rem; height: 1.8rem;
+    border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.75rem;
+    color: var(--forest);
+    flex-shrink: 0;
+  }
+  .map-link {
+    display: block;
+    margin-top: 1.5rem;
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    text-decoration: none;
+    border-bottom: 1px solid var(--terracotta);
+    padding-bottom: 0.2rem;
+    width: fit-content;
+  }
+
+  /* ── CTA BAND ── */
+  .cta-band {
+    background: var(--terracotta);
+    padding: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 3rem;
+  }
+  .cta-band-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 300;
+    color: #fff;
+    line-height: 1.1;
+  }
+  .cta-band-title em { font-style: italic; }
+  .cta-band-actions {
+    display: flex; gap: 1rem; flex-shrink: 0;
+  }
+  .btn-white {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    background: #fff;
+    color: var(--terracotta);
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+    font-family: var(--sans);
+    font-weight: 400;
+  }
+  .btn-white:hover { background: var(--cream); transform: translateY(-1px); }
+  .btn-ghost-white {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    padding: 1rem 2.2rem;
+    border: 1px solid rgba(255,255,255,0.5);
+    color: #fff;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+    font-family: var(--sans);
+    font-weight: 300;
+  }
+  .btn-ghost-white:hover { border-color: #fff; background: rgba(255,255,255,0.1); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 4rem 5rem 2.5rem;
+    color: rgba(247,243,237,0.5);
+  }
+  .footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 3rem;
+    padding-bottom: 3rem;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .footer-brand {
+    font-family: var(--serif);
+    font-size: 2rem;
+    font-weight: 300;
+    color: var(--cream);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .footer-brand span { color: var(--terracotta-light); }
+  .footer-tagline {
+    font-size: 0.78rem;
+    color: rgba(247,243,237,0.4);
+    font-style: italic;
+    font-family: var(--serif);
+  }
+  .footer-nav {
+    display: flex; gap: 4rem;
+  }
+  .footer-nav-group h4 {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    font-weight: 400;
+  }
+  .footer-nav-group ul {
+    list-style: none;
+    display: flex; flex-direction: column; gap: 0.6rem;
+  }
+  .footer-nav-group a {
+    font-size: 0.82rem;
+    color: rgba(247,243,237,0.45);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-nav-group a:hover { color: var(--cream); }
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-copy {
+    font-size: 0.72rem;
+    color: rgba(247,243,237,0.3);
+  }
+  .footer-copy a { color: var(--terracotta-light); text-decoration: none; }
+  .footer-founders {
+    font-size: 0.72rem;
+    color: rgba(247,243,237,0.3);
+    font-style: italic;
+    font-family: var(--serif);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up {
+    opacity: 0;
+    animation: fadeUp 0.7s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+  }
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.45s; }
+  .delay-4 { animation-delay: 0.6s; }
+
+  /* Scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 3rem 1.5rem 2rem; }
+    .hero-right { min-height: 60vw; }
+    section { padding: 4rem 1.5rem; }
+    .story { grid-template-columns: 1fr; }
+    .story-image { aspect-ratio: 3/2; }
+    .story-content { padding-right: 0; }
+    .experience { grid-template-columns: 1fr; }
+    .exp-content { padding: 4rem 1.5rem; }
+    .exp-image { min-height: 60vw; }
+    .info-section { grid-template-columns: 1fr; }
+    .info-block { border-right: none; border-bottom: 1px solid var(--border); }
+    .menu-grid { grid-template-columns: 1fr; }
+    .cta-band { flex-direction: column; padding: 3rem 1.5rem; }
+    .cta-band-actions { flex-direction: column; width: 100%; }
+    .btn-white, .btn-ghost-white { text-align: center; }
+    footer { padding: 3rem 1.5rem 2rem; }
+    .footer-top { flex-direction: column; gap: 2rem; }
+    .footer-nav { flex-direction: column; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">Al <span>Bacchio</span></a>
+  <ul class="nav-links">
+    <li><a href="#story">Our Story</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#visit">Visit</a></li>
+    <li><a href="tel:+639549815349" class="nav-cta">Reserve</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding-top: 5rem; padding-left: 0; padding-right: 0; padding-bottom: 0;">
+  <div class="hero-left">
+    <p class="hero-eyebrow fade-up">Makati City · Est. 2024</p>
+    <h1 class="hero-title fade-up delay-1">
+      Roman Roots,<br>
+      <em>Philippine Soul</em>
+    </h1>
+    <p class="hero-subtitle fade-up delay-2">Autentica cucina romana e del nord Italia</p>
+    <div class="hero-divider fade-up delay-2"></div>
+    <p class="hero-desc fade-up delay-3">
+      Founded by the team behind Bizu and Italian Chef Roberto Boggio, Al Bacchio brings the artisanal craft of Roman pinsa, handmade pastas, and northern Italian comfort food to the heart of Legazpi Village.
+    </p>
+    <div class="hero-actions fade-up delay-4">
+      <a href="tel:+639549815349" class="btn-primary">Reserve a Table</a>
+      <a href="#menu" class="btn-outline">Explore Menu</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-mosaic">
+      <!-- Using placeholder color tiles styled to feel like food photography -->
+      <div class="tile tile-tall" style="background: #8A4B2A;">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#A0552E 0%,#5C2E14 100%);display:flex;align-items:center;justify-content:center;padding:2rem;">
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.4rem;color:rgba(247,243,237,0.85);text-align:center;line-height:1.4;">Brick-oven<br><em>Pinsa</em><br>Romana</p>
+        </div>
+      </div>
+      <div class="tile" style="background: #3E5440;">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#4A6248 0%,#2C3B2E 100%);display:flex;align-items:center;justify-content:center;">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(226,196,122,0.8);">Handmade Pasta</p>
+        </div>
+      </div>
+      <div class="tile" style="background: #C9A84C;">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#D4B055 0%,#96761E 100%);display:flex;align-items:center;justify-content:center;">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:0.85rem;letter-spacing:0.15em;text-transform:uppercase;color:rgba(44,59,46,0.9);">Italian Mains</p>
+        </div>
+      </div>
+      <div class="tile tile-tall" style="background: #1A2C1C;">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#253A27 0%,#0D1A0E 100%);display:flex;align-items:center;justify-content:center;padding:2rem;">
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.2rem;color:rgba(201,168,76,0.85);text-align:center;line-height:1.4;">"La dolce vita<br>in Manila"</p>
+        </div>
+      </div>
+      <div class="tile" style="background: #6B3020;">
+        <div style="width:100%;height:100%;background:linear-gradient(160deg,#7A3825 0%,#4A1D10 100%);display:flex;align-items:center;justify-content:center;">
+          <p style="font-family:'Cormorant Garamond',serif;font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;color:rgba(247,243,237,0.7);">Premium Wines</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-badge">
+      <p>"Tradition crafted at every table."</p>
+      <strong>Chef Roberto Boggio</strong>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE STRIP -->
+<div class="strip">
+  <div class="strip-inner">
+    <span>Pinsa Romana</span><span class="dot">✦</span>
+    <span>Handmade Pasta</span><span class="dot">✦</span>
+    <span>Tableside Preparation</span><span class="dot">✦</span>
+    <span>Northern Italian Cuisine</span><span class="dot">✦</span>
+    <span>Brick Oven Fired</span><span class="dot">✦</span>
+    <span>Legazpi Village · Makati</span><span class="dot">✦</span>
+    <span>Chef Roberto Boggio</span><span class="dot">✦</span>
+    <span>By the Bizu Group</span><span class="dot">✦</span>
+    <span>Pinsa Romana</span><span class="dot">✦</span>
+    <span>Handmade Pasta</span><span class="dot">✦</span>
+    <span>Tableside Preparation</span><span class="dot">✦</span>
+    <span>Northern Italian Cuisine</span><span class="dot">✦</span>
+    <span>Brick Oven Fired</span><span class="dot">✦</span>
+    <span>Legazpi Village · Makati</span><span class="dot">✦</span>
+    <span>Chef Roberto Boggio</span><span class="dot">✦</span>
+    <span>By the Bizu Group</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="story-image reveal">
+    <div style="width:100%;height:100%;background:linear-gradient(145deg,#3E5440 0%,#2C3B2E 40%,#8A4B2A 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;gap:2rem;">
+      <!-- Decorative Italian-restaurant-style composition -->
+      <div style="width:120px;height:120px;border:2px solid rgba(201,168,76,0.5);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:var(--gold-light);text-align:center;line-height:1;">
+          Al<br><span style="font-style:italic;font-size:1.5rem;">Bacchio</span>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <p style="font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-style:italic;color:rgba(247,243,237,0.7);line-height:1.6;">Authentic Roman &<br>Northern Italian Dining</p>
+        <div style="width:2rem;height:1px;background:rgba(201,168,76,0.5);margin:1rem auto;"></div>
+        <p style="font-size:0.7rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(201,168,76,0.6);">Makati · Philippines</p>
+      </div>
+    </div>
+    <div class="story-frame"></div>
+  </div>
+  <div class="story-content reveal">
+    <p class="section-eyebrow">Our Story</p>
+    <h2 class="section-title">Where Rome Meets <em>Manila</em></h2>
+    <blockquote class="story-quote">
+      "Italy's finest traditions, reimagined for the Filipino table."
+    </blockquote>
+    <p class="story-body">
+      Al Bacchio was born from a shared passion for Italy's most soulful culinary traditions. The name — meaning "at the kiss" in Italian — captures the gentle meeting of two worlds: Rome's ancient food culture and Manila's vibrant dining scene.
+    </p>
+    <p class="story-body">
+      Founded by the renowned Bizu group in collaboration with Italian Chef Roberto Boggio, we have created a dining destination where every dish tells a story — from the slow-fermented pinsa dough to the handmade pasta prepared tableside, each element is crafted with intention and care.
+    </p>
+    <p class="story-body">
+      Nestled in the Valuepoint Building along Salcedo Street in Legazpi Village, our dining room is a refined space that honors Italian design while welcoming the warmth of Filipino hospitality.
+    </p>
+    <a href="#visit" class="btn-outline" style="margin-top:1.5rem;display:inline-block;">Find Us</a>
+  </div>
+</section>
+
+<!-- MENU HIGHLIGHTS -->
+<section class="menu-section" id="menu">
+  <div class="menu-header reveal">
+    <div>
+      <p class="section-eyebrow">Culinary Highlights</p>
+      <h2 class="section-title">The Al Bacchio <em>Table</em></h2>
+    </div>
+    <div class="menu-tabs">
+      <button class="tab-btn active" onclick="setTab(this,'pinsa')">Pinsa</button>
+      <button class="tab-btn" onclick="setTab(this,'pasta')">Pasta</button>
+      <button class="tab-btn" onclick="setTab(this,'mains')">Mains</button>
+    </div>
+  </div>
+
+  <div id="pinsa" class="menu-grid">
+    <div class="menu-card reveal">
+      <div class="menu-card-num">01</div>
+      <div class="menu-card-tag">Pinsa Romana</div>
+      <h3 class="menu-card-title">Margherita Classica</h3>
+      <p class="menu-card-desc">San Marzano tomato, fior di latte mozzarella, fresh basil, extra virgin olive oil. The Roman tradition at its purest.</p>
+      <div class="menu-card-accent"></div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-num">02</div>
+      <div class="menu-card-tag">Pinsa Bianca</div>
+      <h3 class="menu-card-title">Tartufo e Funghi</h3>
+      <p class="menu-card-desc">Black truffle cream, wild mushroom medley, fontina, thyme, finished with shaved black truffle and truffle oil.</p>
+      <div class="menu-card-accent"></div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-num">03</div>
+      <div class="menu-card-tag">Signature</div>
+      <h3 class="menu-card-title">Al Bacchio Special</h3>
+      <p class="menu-card-desc">Our chef's seasonal creation. Ask your server for today's selection of premium toppings from Italy and local artisans.</p>
+      <div class="menu-card-accent"></div>
+    </div>
+  </div>
+
+  <div id="pasta" class="menu-grid" style="display:none;">
+    <div class="menu-card reveal">
+      <div class="menu-card-num">01</div>
+      <div class="menu-card-tag">Handmade Pasta</div>
+      <h3 class="menu-card-title">Cacio e Pepe</h3>
+      <p class="menu-card-desc">Tonnarelli pasta, aged Pecorino Romano, Parmigiano Reggiano, cracked black pepper. Prepared tableside for the full Roman experience.</p>
+      <div class="menu-card-accent"></div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-num">02</div>
+      <div class="menu-card-tag">Northern Italian</div>
+      <h3 class="menu-card-title">Pappardelle al Ragù</h3>
+      <p class="menu-card-desc">Wide egg pappardelle with slow-braised beef and pork ragù, San Marzano tomatoes, soffritto, topped with Parmigiano.</p>
+      <div class="menu-card-accent"></div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-num">03</div>
+      <div class="menu-card-tag">Pasta al Forno</div>
+      <h3 class="menu-card-title">Lasagna della Nonna</h3>
+      <p class="menu-card-desc">Layers of handmade pasta sheets, béchamel, slow-cooked meat ragù, baked golden and served at the table with ceremony.</p>
+      <div class="menu-card-accent"></div>
+    </div>
+  </div>
+
+  <div id="mains" class="menu-grid" style="display:none;">
+    <div class="menu-card reveal">
+      <div class="menu-card-num">01</div>
+      <div class="menu-card-tag">Secondi</div>
+      <h3 class="menu-card-title">Saltimbocca alla Romana</h3>
+      <p class="menu-card-desc">Veal escalope, prosciutto di Parma, fresh sage, white wine and butter sauce — the quintessential Roman main.</p>
+      <div class="menu-card-accent"></div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-num">02</div>
+      <div class="menu-card-tag">Pesce</div>
+      <h3 class="menu-card-title">Branzino al Forno</h3>
+      <p class="menu-card-desc">Whole roasted sea bass, Mediterranean herbs, lemon, capers, cherry tomatoes, finished with premium olive oil.</p>
+      <div class="menu-card-accent"></div>
+    </div>
+    <div class="menu-card reveal">
+      <div class="menu-card-num">03</div>
+      <div class="menu-card-tag">Comfort</div>
+      <h3 class="menu-card-title">Pollo alla Cacciatora</h3>
+      <p class="menu-card-desc">Slow-braised free-range chicken, rosemary, olives, capers, anchovies, white wine — a northern Italian hunter's classic.</p>
+      <div class="menu-card-accent"></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:3rem;" class="reveal">
+    <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--muted);margin-bottom:1.5rem;">Full menu available at the restaurant. Seasonal specials change weekly.</p>
+    <a href="tel:+639549815349" class="btn-primary">Reserve to Dine</a>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div class="experience" id="experience">
+  <div class="exp-content reveal">
+    <p class="section-eyebrow">The Al Bacchio Experience</p>
+    <h2 class="section-title">More than a meal —<br>a <em>moment</em></h2>
+    <p class="section-lead">
+      Every visit to Al Bacchio is choreographed with care. From the aroma of bread baking in our stone oven to the theatre of tableside pasta preparation, we design experiences that linger long after the last sip.
+    </p>
+    <div class="exp-pillars">
+      <div class="pillar reveal">
+        <div class="pillar-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+        </div>
+        <h3 class="pillar-title">Roman Pinsa</h3>
+        <p class="pillar-desc">72-hour slow-fermented dough. Light, crisp, digestible. The ancient art of Rome's original pizza.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><path d="M3 6h18M3 10h18M5 10c0 5 2 8 7 9M19 10c0 5-2 8-7 9"/><path d="M12 3v3"/></svg>
+        </div>
+        <h3 class="pillar-title">Tableside Pasta</h3>
+        <p class="pillar-desc">Watch your pasta come to life before you. Theatre and flavour, inseparable at Al Bacchio.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><path d="M8 22h8M7 10a5 5 0 0 0 10 0V3H7v7z"/><path d="M12 10v6M7 3h10"/></svg>
+        </div>
+        <h3 class="pillar-title">Italian Wine</h3>
+        <p class="pillar-desc">A curated cellar spanning Piedmont to Sicily. Our staff will guide you to the perfect pairing.</p>
+      </div>
+      <div class="pillar reveal">
+        <div class="pillar-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" style="color:var(--gold)"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
+        </div>
+        <h3 class="pillar-title">Refined Setting</h3>
+        <p class="pillar-desc">An intimate dining room that blends Italian elegance with the warmth of Filipino hospitality.</p>
+      </div>
+    </div>
+  </div>
+  <div class="exp-image">
+    <div style="width:100%;height:100%;min-height:500px;background:linear-gradient(160deg,#1A2C1C 0%,#2C3B2E 30%,#8A4B2A 70%,#5C2E14 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem;">
+      <div style="text-align:center;max-width:280px;">
+        <div style="width:80px;height:1px;background:rgba(201,168,76,0.4);margin:0 auto 2rem;"></div>
+        <p style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;font-style:italic;color:rgba(247,243,237,0.9);line-height:1.3;margin-bottom:2rem;">"A little taste of Rome in the heart of Makati."</p>
+        <div style="width:80px;height:1px;background:rgba(201,168,76,0.4);margin:0 auto 1.5rem;"></div>
+        <p style="font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;color:rgba(201,168,76,0.6);">Al Bacchio · Makati</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- INFO SECTION -->
+<div class="info-section" id="visit">
+  <div class="info-block reveal">
+    <p class="info-block-title">Opening Hours</p>
+    <div class="hours-row">
+      <span class="hours-day">Monday – Thursday</span>
+      <span class="hours-time">10:00 AM – 10:00 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Friday</span>
+      <span class="hours-time">8:00 AM – 10:00 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Saturday</span>
+      <span class="hours-time">8:00 AM – 10:00 PM</span>
+    </div>
+    <div class="hours-row">
+      <span class="hours-day">Sunday</span>
+      <span class="hours-time">8:00 AM – 10:00 PM</span>
+    </div>
+    <p style="font-size:0.78rem;color:var(--muted);margin-top:1.5rem;font-style:italic;font-family:'Cormorant Garamond',serif;">Hours may vary on Philippine public holidays.</p>
+  </div>
+  <div class="info-block reveal">
+    <p class="info-block-title">Contact & Location</p>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div>
+        <p class="contact-label">Address</p>
+        <p class="contact-value">227 Salcedo Street, Valuepoint Building, Legazpi Village, Makati, Metro Manila</p>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📞</div>
+      <div>
+        <p class="contact-label">Reservations</p>
+        <p class="contact-value"><a href="tel:+639549815349">0954 981 5349</a></p>
+      </div>
+    </div>
+    <a href="https://maps.google.com/?q=Al+Bacchio+Salcedo+Makati" target="_blank" class="map-link">Get Directions →</a>
+  </div>
+  <div class="info-block reveal">
+    <p class="info-block-title">Follow Us</p>
+    <div class="social-links">
+      <a href="https://www.instagram.com/albacchio_ph/" target="_blank" class="social-link">
+        <div class="social-link-icon">IG</div>
+        <div>
+          <p style="font-size:0.82rem;color:var(--forest);">@albacchio_ph</p>
+          <p style="font-size:0.72rem;color:var(--muted);">Instagram</p>
+        </div>
+      </a>
+      <a href="https://www.facebook.com/p/Al-Bacchio-61572895690006/" target="_blank" class="social-link">
+        <div class="social-link-icon">FB</div>
+        <div>
+          <p style="font-size:0.82rem;color:var(--forest);">Al Bacchio</p>
+          <p style="font-size:0.72rem;color:var(--muted);">Facebook</p>
+        </div>
+      </a>
+      <a href="https://primer.com.ph/food/location/philippines/makati/legazpi/al-bacchio/" target="_blank" class="social-link">
+        <div class="social-link-icon">PR</div>
+        <div>
+          <p style="font-size:0.82rem;color:var(--forest);">Al Bacchio Reviews</p>
+          <p style="font-size:0.72rem;color:var(--muted);">Primer Philippines</p>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <h2 class="cta-band-title">
+    Ready to experience<br>
+    <em>la dolce vita</em> in Makati?
+  </h2>
+  <div class="cta-band-actions">
+    <a href="tel:+639549815349" class="btn-white">Reserve Now</a>
+    <a href="https://www.instagram.com/albacchio_ph/" target="_blank" class="btn-ghost-white">See Our Feed</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <p class="footer-brand">Al <span>Bacchio</span></p>
+      <p class="footer-tagline">Authentic Roman & Northern Italian Dining</p>
+    </div>
+    <div class="footer-nav">
+      <div class="footer-nav-group">
+        <h4>Navigate</h4>
+        <ul>
+          <li><a href="#story">Our Story</a></li>
+          <li><a href="#menu">Menu Highlights</a></li>
+          <li><a href="#experience">The Experience</a></li>
+          <li><a href="#visit">Visit Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-group">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://www.instagram.com/albacchio_ph/" target="_blank">Instagram</a></li>
+          <li><a href="https://www.facebook.com/p/Al-Bacchio-61572895690006/" target="_blank">Facebook</a></li>
+          <li><a href="https://primer.com.ph/food/location/philippines/makati/legazpi/al-bacchio/" target="_blank">Primer PH</a></li>
+          <li><a href="tel:+639549815349">Call Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-nav-group">
+        <h4>Visit</h4>
+        <ul>
+          <li><a href="#">227 Salcedo St.</a></li>
+          <li><a href="#">Legazpi Village</a></li>
+          <li><a href="#">Makati City</a></li>
+          <li><a href="#">Metro Manila, PH</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom" style="flex-wrap:wrap;">
+    <p class="footer-copy">© 2024–2026 Al Bacchio. By the <a href="#" style="color:var(--terracotta-light);">Bizu Group</a>.</p>
+    <p class="footer-founders">A collaboration with Chef Roberto Boggio</p>
+    <p class="footer-copy" style="width:100%;text-align:center;margin-top:0.75rem;border-top:1px solid rgba(255,255,255,0.06);padding-top:0.75rem;font-style:italic;letter-spacing:0.1em;">Sample Website — For Demonstration Purposes Only</p>
+  </div>
+</footer>
+
+<script>
+  // Tab switching for menu
+  function setTab(btn, id) {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    ['pinsa','pasta','mains'].forEach(t => {
+      document.getElementById(t).style.display = t === id ? 'grid' : 'none';
+    });
+  }
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Nav scroll effect
+  const nav = document.querySelector('nav');
+  window.addEventListener('scroll', () => {
+    nav.style.padding = window.scrollY > 60 ? '0.8rem 3rem' : '1.2rem 3rem';
+  });
+</script>
+</body>
+</html>
